@@ -1,0 +1,15 @@
+<script>
+async function go(){
+  const st = document.getElementById('st');
+  const url = 'https://raw.githubusercontent.com/tuuser/mi-bot/main/targets.json';
+  const t = await (await fetch(url)).json();
+  for (const x of t) {
+    const f = document.createElement('iframe');
+    f.src = x.url; f.loading = 'lazy';
+    document.getElementById('box').appendChild(f);
+    st.textContent = 'Abierto: ' + x.url;
+    await new Promise(r => setTimeout(r, 20000));
+  }
+  st.textContent = 'Terminado. Deja la pestaña abierta.';
+}
+    </script>
